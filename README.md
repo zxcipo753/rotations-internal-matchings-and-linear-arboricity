@@ -1,6 +1,6 @@
 # Rotations, internal matchings, and linear arboricity
 
-[Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485) · December 11, 2026
+[Qian Peng](https://orcid.org/0009-0009-2486-2485) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) · December 11, 2026
 
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
