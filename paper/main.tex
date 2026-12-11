@@ -1,0 +1,1224 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.13in,top=0.98in,bottom=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,flafter}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={Rotations, internal matchings, and linear arboricity},
+  pdfauthor={Peiwei Wu and Qian Peng}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\la}{la}
+\DeclareMathOperator{\fla}{fla}
+\DeclareMathOperator{\End}{End}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\eb}{\eta_{\mathrm{basic}}}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\title{Rotations, internal matchings, and linear arboricity}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every finite simple graph of maximum degree \(d\ge1\) admits an
+edge partition into at most \(\floor{d/2}+\min\{12L,8L+48\}\) linear forests,
+where \(L=\log_2(d+1)\). The error is independent of the number of vertices,
+and its asymptotic coefficient on \(L\) is less than \(7.907\).
+The main structural assertion concerns a minimum spanning linear forest
+with some endpoint occurrences fixed. If \(C\) is the set of reachable
+free ends, each matching of the graph induced by \(C\) has at most as many
+edges as the forest has inside \(C\). This supplies the internal pivots
+needed to choose endpoints with small exposure at every vertex. We also
+prove that an \(r\)-regular graph on \(n\) vertices has a spanning path
+cover with at most \(\floor{2n/(r+2)}\) paths, and give local conditions
+under which a prescribed set can avoid all endpoints of a minimum forest.
+\end{abstract}
+
+\section{Introduction}
+
+A linear forest is a disjoint union of paths, with single vertices allowed.
+The linear arboricity \(\la(G)\) is the least number of linear forests
+whose edge sets partition \(E(G)\). A vertex of degree \(d\) needs at
+least \(\ceil{d/2}\) forests. Akiyama, Exoo and Harary conjectured
+that \(\ceil{(d+1)/2}\) suffice whenever \(d\) is the maximum
+degree~\cite{AkiyamaExooHarary1980}. We bound the error in terms of \(d\)
+alone.
+
+\begin{theorem}\label{thm:main}
+Let \(G\) be a finite simple graph of maximum degree \(d\ge1\), and put
+\(L=\log_2(d+1)\). Then
+\begin{equation}\label{eq:main}
+  \la(G)\le \floor{d/2}+\min\{12L,\;8L+48\}.
+\end{equation}
+For \(d\ge37\) one also has \(\la(G)\le d/2+12L-28\).
+As \(d\) tends to infinity, uniformly in \(\card{V(G)}\),
+\[
+ \la(G)\le d/2+\frac{37}{4\log_2(9/4)}\,L+O(\log L),
+ \qquad \frac{37}{4\log_2(9/4)}<7.907 .
+\]
+\end{theorem}
+
+Classical upper bounds for general graphs control the excess over \(d/2\)
+independently of graph order (Table~\ref{tab:prior}). A different estimate
+is due to Christoph, Dragani\'c, Gir\~ao, Hurley, Michel and M\"uyesser.
+By rotating several endpoints of a linear forest they obtained the integral
+bound \(d/2+O(\log n)\), where \(n=\card{V(G)}\)
+\cite[Theorem~1.2 and Lemmas~2.3, 2.6]{ChristophEtAl2025}.
+When \(d\) is fixed and \(n\) grows, this error can be arbitrarily large.
+In Section~4 of their paper they ask for an error polynomial in \(\log d\)
+on general graphs. They pose the bipartite instance as Problem~4.1 and an
+adaptive matching game as Problem~4.2. Theorem~\ref{thm:main} gives a
+logarithmic answer to the general question. The Linear Arboricity
+Conjecture itself remains open.
+
+\begin{table}[htbp]
+\centering
+\caption{Integral upper bounds on \(\la(G)-d/2\) independent of graph order.
+The asymptotic estimates are for \(d\to\infty\).}\label{tab:prior}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Source & Upper bound on the excess\\
+\midrule
+Alon (1988) \cite{Alon1988} &
+ \(O(d\log\log d/\log d)\)\\
+Alon and Spencer \cite{AlonSpencer2016} &
+ \(O(d^{2/3}(\log d)^{1/3})\)\\
+Ferber, Fox and Jain (2020) \cite{FerberFoxJain2020} &
+ \(O(d^{2/3-\alpha})\), some \(\alpha>0\)\\
+Lang and Postle (2023) \cite{LangPostle2023} &
+ \(3\sqrt d\,(\log d)^4\) for large \(d\)\\
+Wu and Peng (2026) \cite{WuPeng2026} &
+ \((2+\sqrt2+o(1))\sqrt{d\ln d}\)\\
+Theorem~\ref{thm:main} & \(\min\{12L,8L+48\}\) for \(d\ge1\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The estimate of Alon and Spencer appears in editions of \emph{The
+Probabilistic Method} beginning in 1992. The uniform explicit estimate
+in~\cite{WuPeng2026} is \(d/2+100\sqrt{d\ln(d+1)}\) for \(d\ge1\).
+For the fractional relaxation, one gives nonnegative weights to linear
+forests, requires total weight at least one on each edge and minimizes
+the sum of the weights. Feige, Ravi and Singh proved
+\(\fla(G)\le d/2+O(\sqrt d)\)~\cite{FeigeRaviSingh2014}.
+Christoph et al.\ obtained the order-independent fractional bound
+\(d/2+O(\log d)\)~\cite[Theorem~1.3]{ChristophEtAl2025}.
+Passing from a distribution on forests to a single integral partition
+requires simultaneous control of the errors at all vertices.
+
+Wu and Peng~\cite{WuPeng2026} resolved the two numbered problems using
+deterministic online multiplicative selection for the alternating
+independence polynomial, extending the methods of
+Shearer~\cite{Shearer1985} and Harvey, Srivastava and
+Vondr\'ak~\cite{HarveySrivastavaVondrak2018}. In particular, for bipartite
+graphs they proved \(\la(G)\le\floor{d/2}+\ceil{6+24\log_2(d+1)}\).
+Their two-pass criterion for general graphs left a geometric question.
+After any sequence of first-pass choices, could one still offer many
+reachable neighbors of a boundary vertex with just one forest neighbor
+in the free set (a \(B_1\)-vertex), or reserve a large pivot list at
+a single reachable endpoint? A bound on the total number of reachable
+ends alone does not place them in a suitable neighborhood.
+
+We prove this continuation property for every rotation class. The
+vertices incident to its internal forest edges cover its internal graph.
+Already this cover supplies an internal list of size greater than a
+quarter of the degree when the boundary alternative fails. Combined with
+the pair rule of~\cite{WuPeng2026}, it gives the order-independent
+\(O(\log(d+1))\) error. The Internal Matching Theorem
+(Theorem~\ref{thm:matching}) increases the guarantee to essentially
+half the degree. Three further estimates give the constants in
+Theorem~\ref{thm:main}. Orienting the paths and excluding midpoint
+endpoints as pivots limits each vertex to four second-pass offers.
+Postponing the repair of deficient vertices allows each missing incidence
+to be paid for separately. Finally, coloring cycle factors in pairs
+uses at most \(3s/4+5/4\) forests on a residual graph of degree bound \(s\).
+
+The rotations of~\cite{ChristophEtAl2025} also give at most \(2n/(r+1)\)
+paths in a spanning linear forest of an \(r\)-regular graph. This settles
+the \(O(n/r)\) conjecture of Feige and Fuchs~\cite{FeigeFuchs2022}
+toward the \(n/(r+1)\) conjecture of Magnant and Martin~\cite{MagnantMartin2009}.
+In Section~\ref{sec:consequences} we improve the denominator to \(r+2\)
+and the free-end expansion factor to \((r+2)/4\). The same section
+strengthens the forbidden-endpoint condition \(a\le r/3\)
+of~\cite{WuPeng2026} to \(2a<r\), where \(a\) is the maximum number of
+forbidden neighbors. We also give a sharp radius-two criterion, a
+weighted minimum-forest bound and a bridge-chain obstruction for tours.
+Section~\ref{sec:obstruction} isolates a logarithmic lower bound on the
+selection load that can be inferred from the offer hypotheses alone.
+
+\section{Rotation classes and internal matchings}\label{sec:rot}
+
+All ambient graphs, in particular \(G\) and \(K\), are finite and simple.
+The sole multigraph used in the paper is an auxiliary regular bipartite
+multigraph in the matching-coloring argument of Section~\ref{sec:pair}.
+Write \(N_K(v)\) for the open neighborhood and \(B_K(v,j)\) for the
+closed ball of radius \(j\). A \emph{minimum forest} in \(K\) is a
+spanning linear forest with as few path components as possible, counting
+isolated vertices. The endpoint multiset \(\End(F)\) has multiplicity
+\[
+                    e_F(v)=2-\deg_F(v)
+\]
+at \(v\). Thus an isolate has two endpoint occurrences. Let \(X\) be a
+fixed submultiset of \(\End(F)\). There is a \emph{free occurrence} at
+\(x\) if \(e_F(x)>X(x)\).
+
+A rotation moves one free occurrence at \(x\) using a pivot
+\(w\in N_K(x)\), as in~\cite{ChristophEtAl2025}. If \(w\) is on
+the path of \(x\), let \(z\) be its forest neighbor toward \(x\).
+Replace \(wz\) by \(wx\). This is the identity when \(z=x\), and
+otherwise the deletion breaks the cycle on the segment from \(x\) to
+\(w\). The rule also applies when \(w\) is the opposite end. If \(w\)
+is on another path then it is internal, since an edge joining endpoints
+of different paths would improve the minimum forest. Either forest
+neighbor \(z\) of \(w\) is legal. Deleting \(wz\) splits its path,
+and \(wx\) joins the piece containing \(w\) to the path of \(x\).
+
+The number of components stays fixed, and the multiset changes by
+\(-\{x\}+\{z\}\). The new occurrence at \(z\) can undo the exchange
+at the same pivot. On the first kind of path the direction toward \(z\)
+now starts with \(wx\). In the second case \(z\) is on the detached
+component and \(wx\) may be cut. This also explains how one occurrence
+can leave an isolate while the other remains fixed.
+
+Let \(\cF(F,X)\) be the resulting undirected class of forests, let \(C\)
+be the union of their free positions and put \(k=\card{\End(F)}-\card X\),
+counting multiplicity. Any representative gives the same class.
+Exposing an occurrence at \(x\in C\) means moving to a representative
+with a free occurrence there. Fixing that occurrence gives a subclass,
+so successive free sets are nested. Within a class \(C\) always refers
+to the entire reachable set.
+
+\begin{lemma}[Oriented targets]\label{lem:orient}
+From a free occurrence at \(x\) one can assign to each \(w\in N_K(x)\)
+a distinct legal target \(z(w)\in B_K(x,2)\), while fixing every other
+occurrence.
+\end{lemma}
+\begin{proof}
+Orient the path containing \(x\) away from \(x\), and orient the other
+paths from either end. Each pivot on the first path has a predecessor,
+and each pivot on another path is internal. Its predecessor is a legal
+target. A vertex has at most one successor, so distinct pivots give
+distinct targets, including the possible identity target \(x\).
+\end{proof}
+
+For a representative \(F\) write \(A_F=E(F[C])\), \(h=\card{A_F}\),
+and let \(V_F\) be the set of vertices incident to \(A_F\).
+The source and target of every move belong to \(C\). A pivot outside
+\(C\) preserves \(A_F\). A pivot in \(C\) exchanges two internal edges
+at that pivot, so \(h\) is invariant. Only the source can newly enter
+\(V_F\).
+
+\begin{lemma}[Internal neighbors]\label{lem:internal}
+If \(x\) is free in \(F\), then \(N_K(x)\cap C\subseteq V_F\).
+\end{lemma}
+\begin{proof}
+Rotate from \(x\) at \(w\in N_K(x)\cap C\). Its deleted edge \(wz\)
+already lies in \(F[C]\), since the target \(z\) can be exposed.
+For an identity this edge is \(wx\).
+\end{proof}
+
+\begin{theorem}[Vertex-Cover Theorem]\label{thm:cover}
+For each representative \(F\), the set \(V_F\) covers all edges of \(K[C]\).
+\end{theorem}
+\begin{proof}
+Suppose an edge \(uv\) has both ends uncovered. At the first move covering
+either end, that end would be the free source. Lemma~\ref{lem:internal}
+would already cover its neighbor at the other end. Hence both stay
+uncovered along every sequence. Expose \(u\), which is possible since
+\(u\in C\). The same lemma now covers \(v\), a contradiction.
+\end{proof}
+
+The cover can have \(2h\) vertices. To exploit the two ends of an
+internal edge together, superpose a matching on the forest. A connected
+component with more matching edges than forest edges has just one
+possible shape. Rotating at a matching partner forces that component
+to shed a smaller tree of the same shape.
+
+\begin{theorem}[Internal Matching Theorem]\label{thm:matching}
+In every rotation class and for every representative \(F\), each matching
+\(M\) of \(K[C]\) satisfies
+\begin{equation}\label{eq:matching}
+                             \card M\le \card{E(F[C])}=h .
+\end{equation}
+In fact the inequality holds in each component of the simple graph
+\((C,M\cup A_F)\).
+\end{theorem}
+\begin{proof}
+Fix \(M\). In a connected component with \(m\) matching edges, \(f\)
+forest edges, \(\ell\) common edges and \(v\) vertices, we have
+\(2m\le v\le m+f-\ell+1\). If \(m>f\), equality forces
+\(v=2m,\ f=m-1,\ \ell=0\). The component is a tree perfectly
+matched by \(M\), with no matching edge in \(A_F\).
+
+First suppose a tree \(T\) of this kind contains a free end \(x\).
+Choose such a tree of smallest order over all representatives. Rotate
+\(x\) at its matching partner \(p\). The forest edge \(pz\) removed
+at \(p\) lies in \(T\), and it differs from \(px\). In \(T-pz\) the
+edge \(px\) keeps \(p\) and \(x\) on the same side. All matching
+edges survive the cut. The only forest edge added is \(px\), already
+present in the superposition. Thus the component on the \(z\)-side is
+a smaller perfectly matched tree with no common edge, now containing
+the free end \(z\) (Figure~\ref{fig:descent}). This contradicts minimality.
+
+It remains to exclude such a tree with no currently free vertex. A pivot
+outside \(C\) leaves the superposition unchanged. For a pivot in
+\(C\setminus V(T)\), both its old forest neighbor and the free source
+are outside \(T\), the former by connectivity and the latter by the
+preceding paragraph. If the pivot \(p\) belongs to \(T\), the source is
+external and deleting \(pz\) again leaves a perfectly matched tree on
+the \(z\)-side. The added edge joins the external source to \(p\), so
+that tree would be a whole component containing the newly free \(z\).
+This is impossible by the first paragraph of the descent. Hence every
+move preserves \(T\), and none of its vertices could ever be free.
+This contradicts \(V(T)\subseteq C\).
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.87cm,y=0.82cm,vertex/.style={circle,fill,inner sep=1.7pt},
+                     mat/.style={densely dashed,line width=0.85pt},forest/.style={line width=0.85pt}]
+  \foreach \a/\b/\c in {0/1/x,1/1/p,2/1/z,3/1/q,5/1/x,6/1/p,7.65/1/z,8.65/1/q}
+    \node[vertex,label=above:{\(\c\)}] at (\a,\b) {};
+  \draw[mat] (0,1)--(1,1) (2,1)--(3,1) (5,1)--(6,1) (7.65,1)--(8.65,1);
+  \draw[forest] (1,1)--(2,1) (5,1) to[bend right=27] (6,1);
+  \draw[->] (3.45,1)--(4.52,1);
+  \node[below,font=\small] at (1.5,0.78) {cut \(pz\)};
+  \node[below,font=\small] at (5.5,0.64) {add \(px\)};
+  \node[below,font=\small] at (8.15,0.78) {\(z\)-side};
+\end{tikzpicture}
+\caption{The tree descent, drawn for two matched pairs. Dashed edges
+belong to \(M\), solid edges to \(F[C]\). The cut separates entire
+matched pairs. On the right the \(z\)-side inherits a free end.}\label{fig:descent}
+\end{figure}
+
+\section{Boundary offers and internal degree}\label{sec:boundary}
+
+Let \(K\) be \(r\)-regular with \(r\ge1\) and \(k>0\). Write
+\(B=N_K(C)\setminus C\), where \(N_K(C)=\bigcup_{x\in C}N_K(x)\).
+The number of forest neighbors in \(C\) of a vertex \(w\notin C\) is
+invariant in the class. Only a pivot at \(w\) can change its incident
+edges, and then it exchanges one neighbor in \(C\) for another.
+For \(w\in B\) this number is positive, as one sees by exposing a
+neighbor in \(C\) and rotating at \(w\). Denote by \(B_1,B_2\) the
+vertices where this number is one and two, respectively.
+
+\begin{lemma}[Boundary deletion and two strikes]\label{lem:deletion}
+For \(w\in B_1\) put \(S=N_K(w)\cap C\). Expose any \(x\in S\)
+and fix one occurrence there. The new free set is disjoint from \(S\).
+Moreover, if two occurrences at graph neighbors of a vertex \(w\) are
+frozen, \(w\) cannot subsequently support a free occurrence as long as
+both frozen neighboring occurrences remain fixed.
+\end{lemma}
+\begin{proof}
+Any exposed free neighbor of \(w\in B_1\) must be on its path. On a
+different path both forest directions at \(w\) would lead to targets
+in \(C\). On its own path the direction toward the free end must lead
+into \(C\). Two distinct simultaneously free neighbors would therefore
+give two such directions. Two free occurrences at the same neighbor
+would isolate that neighbor on another path. After fixing \(x\), its
+occurrence remains free relative to the old \(X\) in every representative
+of the new class. An additional free occurrence anywhere in \(S\)
+would give one of the two impossibilities just described.
+
+For the second assertion, adjacent endpoints in a minimum forest must
+be the opposite ends of a single nontrivial path. A path through \(w\)
+has only one opposite end, of multiplicity one. Two occurrences at the
+same neighbor would make that neighbor an isolate.
+\end{proof}
+
+Write \(e=\card{E(K[C])}\) and \(\delta=\sum_{v\in C}e_F(v)\).
+We have \(\delta\ge k\), since \(C\) contains all current free
+occurrences and may also contain fixed ones. Counting the forest cut
+and then the graph cut gives
+\begin{align}
+ |B_1|+2|B_2|&=2|C|-2h-\delta,                                      \label{eq:cut}\\
+ e_K(C,B_1)+2e&\ge \tfrac r2\bigl(|B_1|+2h+\delta\bigr).             \label{eq:boundary}
+\end{align}
+Indeed the left side of~\eqref{eq:boundary} equals
+\(r|C|-e_K(C,B_2)\ge r|C|-r|B_2|\). This is the boundary count
+of~\cite[Lemma~2.6]{ChristophEtAl2025}, retaining the endpoint
+multiplicities in the forest cut.
+
+A cover by \(2h\) vertices bounds \(e\) in terms of the maximum
+internal degree \(t\), but each of the \(h\) forest edges saves
+only one double count. This gives \((2t-1)h\). The matching theorem
+lets us count by edge colors instead. Each color costs at most \(h\),
+giving \((t+1)h\).
+
+\begin{proposition}[Boundary or internal pivots]\label{prop:alternative}
+Either some \(w\in B_1\) has \(\card{N_K(w)\cap C}>r/2\), or
+\[
+ \Delta(K[C])\ge
+ s_r:=\max\bigl\{\floor{r/2},\ \floor{(r+2)/4}+1\bigr\}> r/3.
+\]
+In the second case each representative \(F\) has a vertex
+\(v\in V_F\) with \(4\deg_{K[C]}(v)>r+2\).
+\end{proposition}
+\begin{proof}
+Suppose all boundary offers have size at most \(r/2\).
+By~\eqref{eq:boundary},
+\begin{equation}\label{eq:large-e}
+                       2e\ge rh+r\delta/2>rh.
+\end{equation}
+Thus \(h>0\), since for \(h=0\) Theorem~\ref{thm:cover} gives \(e=0\).
+Set \(V=V_F\) and \(t_V=\max_{v\in V}\deg_{K[C]}(v)\). As every
+edge meets \(V\),
+\[
+ e=\sum_{v\in V}\deg_{K[C]}(v)-|E(K[V])|\le (2t_V-1)h .
+\]
+Combining this with~\eqref{eq:large-e} gives \(4t_V>r+2\).
+
+Set \(t=\Delta(K[C])\). Vizing's edge-coloring
+theorem~\cite{Vizing1964} partitions \(E(K[C])\) into at most \(t+1\)
+matchings. Theorem~\ref{thm:matching} gives
+\begin{equation}\label{eq:edge-match}
+                                  e\le(t+1)h .
+\end{equation}
+This estimate holds in every rotation class, for any boundary sizes.
+Now \(2(t+1)>r\), hence \(t\ge\floor{r/2}\). The two integral
+bounds give \(s_r\). For \(r\ge4\), \(\floor{r/2}>r/3\).
+For \(r=1,2,3\) the values of \(s_r\) are \(1,2,2\).
+\end{proof}
+
+For completeness, the edge-coloring fact used here follows by induction.
+Leave \(uv_0\) uncolored, using \(t+1\) colors elsewhere. Build a sequence
+of distinct neighbors \(v_0,\ldots,v_j\) of \(u\), with the color on
+\(uv_i\) missing at \(v_{i-1}\) for each \(i\ge1\).
+Choose a missing color \(\beta\) at \(v_j\). If it is missing at \(u\),
+shift the colors one edge back and finish with \(\beta\). If the
+\(\beta\)-edge at \(u\) has a new end, append that end. In the remaining
+case it is \(uv_i\) with \(1\le i<j\), so both \(v_{i-1}\) and \(v_j\)
+miss \(\beta\). Let \(\alpha\) be missing at \(u\). The alternating
+\(\alpha,\beta\)-path from \(u\) contains at most one of these two vertices.
+If it misses \(v_{i-1}\), interchange the colors in the component of
+\(v_{i-1}\), shift the prefix ending there and finish with \(\alpha\).
+Otherwise interchange in the component of \(v_j\), shift the entire
+sequence and finish with \(\alpha\). In this case \(v_{i-1}\) still
+misses \(\beta\). All other shift colors differ from \(\alpha,\beta\),
+and no edge at \(u\) is interchanged. The sequence can be extended
+only finitely many times.
+
+\begin{remark}
+Both counting estimates have extremal examples as inequalities on edge
+sets. For the cover estimate, take an even number of copies of
+\(K_{t,t-1}\), put the sides of size \(t\) in \(V\), and pair the
+vertices of \(V\) by a matching of size \(h\). Designate it as the
+internal forest. Then \(e=(2t-1)h\). For the matching estimate, the
+odd clique \(K_{t+1}\) with even \(t\) has \((t+1)\nu\) edges,
+where \(\nu\) is its matching number. In many disjoint such cliques,
+designate near-perfect matchings as the forest. Put \(r=2t+1\),
+\(\delta=k=2\), \(B_1=\varnothing\) and \(|B_2|=|C|-h-1\).
+The numerical constraints~\eqref{eq:cut} and~\eqref{eq:boundary} hold
+when \(h\ge r\), with \(t=\floor{r/2}\). Realizing these data as a
+rotation class is a further condition. Whether a genuine class always
+gives \(t>r/2\) in the second alternative remains open.
+\end{remark}
+
+\section{Choosing the endpoints of one forest}\label{sec:offers}
+
+An \emph{offer} is a finite nonempty set \(S\) of possible final
+endpoint positions. Give its members equal reference probabilities.
+The \emph{exposure} of \(a\) along a play is
+\(\sum_S\ind_{\{a\in S\}}/|S|\), with a separate summand for every
+offer. Bounding this sum for every sequence of choices will allow the
+choices themselves to be made deterministically.
+
+\paragraph{The first pass.}
+Start with a minimum forest and no fixed occurrences. If a boundary
+vertex \(w\in B_1\) has more than \(r/2\) neighbors in the current \(C\),
+offer \(N_K(w)\cap C\). Expose the selected position and fix one
+occurrence there permanently. Otherwise choose \(x_i\in C\) of maximum
+internal degree and store \(W_i=N_K(x_i)\cap C\). Expose \(x_i\) and
+fix one occurrence there provisionally. This step makes no offer.
+Proposition~\ref{prop:alternative} gives \(|W_i|\ge s_r\).
+Each step fixes one occurrence, and the alternatives hold in every
+subclass after any choice. Finite search suffices to find the required
+representatives.
+
+Permanent offers are disjoint by boundary deletion and nesting.
+Each \(w\) belongs to at most two lists \(W_i\). Each appearance fixes
+a neighboring occurrence, and \(w\) must still be reachable at its
+next appearance. A third would contradict Lemma~\ref{lem:deletion}.
+This counts two appearances even when the two centers coincide.
+Let \(F_*\) be the forest once all labels are fixed and put
+\(E_*=\{v:e_{F_*}(v)>0\}\), a set of vertices. A midpoint isolate
+carries two provisional labels. A free neighbor of a \(B_1\) pivot
+cannot be isolated on a different path, and boundary deletion
+precludes a second choice at the position of a permanent label.
+
+\paragraph{The second pass.}
+Release each provisional label in its original order, fixing every
+other occurrence at its current position. A pivot in its stored list
+is still a graph neighbor of the source \(x_i\), which suffices for a
+legal exchange in the present minimum forest. Form an offer of targets,
+choose one, rotate at a witnessing pivot, and fix the relocated label.
+An identity selects the label at its current position. A label already
+at the target stays fixed, including when the target becomes isolated.
+The permanent and relocated labels are exactly the endpoint multiset
+of the final forest.
+
+\begin{proposition}[Two exposure bounds]\label{prop:exposure}
+With one arbitrary legal target assigned to each pivot in \(W_i\), the
+unfiltered procedure has exposure at most \(\eb(r)\le98/r\) at each
+vertex. For \(r\ge3\), use only pivots in \(W_i\setminus E_*\) and
+their oriented targets from Lemma~\ref{lem:orient}. The resulting
+exposure at every vertex is at most
+\begin{equation}\label{eq:eta}
+           \eta(r)=\frac{1}{\floor{r/2}+1}+\frac{4}{s_r-1}.
+\end{equation}
+Permanent offers have radius one and second-pass offers radius at most two.
+\end{proposition}
+\begin{proof}
+In the unfiltered pass an offered target has at most two pivot preimages,
+since its witness edges belong to one forest of maximum degree two.
+Hence an offer has size at least \(|W_i|/2>r/8\), already by the cover
+estimate. In the union of \(F_*\) and all subsequent forests a vertex
+\(a\) starts with \(\deg_{F_*}(a)\) edges. At most \(e_{F_*}(a)\) new
+edges are inserted with source \(a\), and at most two with pivot \(a\)
+by the list bound. The union has maximum degree at most four. Each
+of the at most four possible witness neighbors of \(a\) appears in at
+most two lists, so \(a\) occurs in at most eight second-pass offers.
+Adding its possible permanent offer gives exposure at most
+\(2/r+8(8/r)\le98/r\). Identities add no edge to the union.
+
+For the filtered pass, two adjacent midpoint endpoints must be the two
+ends of one nontrivial path. Each \(x_i\) thus has at most one neighbor
+in \(E_*\). At least \(s_r-1\) pivots survive, and the predecessor map
+is injective on them. In particular an offer is nonempty even when
+\(r=3\) or \(4\).
+
+Fix a target \(a\) and charge its membership in an offer to the witness
+edge \(aw\) present just before the move. If \(aw\in E(F_*)\), the
+pivot \(w\) accounts for at most two such offers. If \(aw\notin E(F_*)\),
+consider its first insertion. Each insertion joins an original
+provisional source in \(E_*\) to a chosen pivot outside \(E_*\).
+Since the witness \(w\notin E_*\), this insertion used source \(a\)
+and pivot \(w\). It consumed one of the at most two appearances of
+\(w\), leaving at most one later offer to charge to this edge.
+This includes subsequent identities and edges which disappear and
+return. Distinct noninitial witness edges use distinct insertions at
+\(a\), of which there are at most \(e_{F_*}(a)\). Thus the number of
+second-pass offers containing \(a\) is at most
+\begin{equation}\label{eq:four}
+                  2\deg_{F_*}(a)+e_{F_*}(a)=2+\deg_{F_*}(a)\le4.
+\end{equation}
+A permanent offer has at least \(\floor{r/2}+1\) choices.
+These estimates give~\eqref{eq:eta}. Every target is reached along
+the two edges from the source through its pivot.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Pivot guarantees and filtered exposure at small degrees.
+Filtering is used from \(r=3\) onward.}\label{tab:exposure}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\(r\)&1&2&3&4&5&6\\
+\midrule
+\(s_r\)&1&2&2&2&2&3\\
+\(\eta(r)\)&---&---&\(9/2\)&\(13/3\)&\(13/3\)&\(9/4\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For \(r>3\), the denominators in~\eqref{eq:eta} give
+\begin{equation}\label{eq:eta-simple}
+                  \eta(r)\le\frac{2}{r+1}+\frac{8}{r-3}.
+\end{equation}
+Table~\ref{tab:exposure} records where small pivot lists intervene.
+The same construction can start with an arbitrary fixed submultiset
+\(X\). Only the remaining occurrences are selected. A fixed and a
+provisional label may then share a midpoint isolate, but the proof
+of~\eqref{eq:four} uses only the upper bound \(e_{F_*}(a)\) on releases.
+
+\section{Online multiplicative selection}\label{sec:selector}
+
+An endpoint offer can affect both the selected vertex and its neighbors.
+A union bound over all vertices would reintroduce the order of the graph.
+We use the online selection lemma of Wu and Peng~\cite{WuPeng2026},
+whose bound depends on the size of one neighborhood in a fixed
+dependency graph. We give its proof to specify precisely which
+coordinates an offer may change.
+
+\begin{lemma}[Online multiplicative selection]\label{lem:selector}
+Let \(D\) be a finite graph with \(\card{N_D[a]}\le M\) for every
+\(a\), where \(N_D[a]=N_D(a)\cup\{a\}\) and \(M\ge1\) is an integer.
+At each step, conditional on the entire past, let a finite reference
+distribution specify positive multipliers \(m_a\) with
+\(\mathbb{E}m_a\le1\) for each \(a\). For each supported outcome
+suppose the indices with \(m_a\ne1\) lie in a clique of \(D\).
+One can choose an outcome at each step so that, at every prefix and
+each \(a\),
+\begin{equation}\label{eq:product}
+                            \prod_{\rm steps}m_a<4M .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(T\subseteq V(D)\) let
+\(Z_T(x)=\sum_I(-1)^{|I|}\prod_{a\in I}x_a\), over the independent
+subsets \(I\) of \(T\). For \(a\in T\) separation according to
+membership of \(a\) gives
+\[
+                 Z_T=Z_{T-a}-x_aZ_{T\setminus N_D[a]}.
+\]
+Start with \(x_a=1/(4M)\). All \(Z_T\) are positive, with
+\(Z_T/Z_{T-a}\ge1-1/(2M)\). Indeed, induct on \(|T|\), starting at
+\(Z_{\varnothing}=1\). Deleting the \(j\le M-1\) remaining neighbors
+of \(a\) bounds \(Z_{T\setminus N_D[a]}/Z_{T-a}\) by
+\((1-1/(2M))^{-j}\le2\), since \((1-1/(2M))^j\ge1-j/(2M)\).
+The deletion formula gives the desired ratio.
+
+For a candidate \(x'_a=x_am_a\), each independent monomial contains
+at most one changed variable. With \(V=V(D)\) this yields the exact
+increment
+\[
+       Z_V(x')-Z_V(x)=-\sum_{a\in V}(x'_a-x_a)Z_{V\setminus N_D[a]}(x).
+\]
+While all induced polynomials are positive, the expected increment is
+nonnegative. Choose an outcome maximizing \(Z_V(x')\). The full
+polynomial is affine and positive on the segment from \(x\) to this
+outcome. At a first zero of any induced polynomial all of them would
+be nonnegative. Repeated deletion at that point would give
+\(0<Z_V\le Z_T=0\) for the vanishing set \(T\). Thus positivity
+is preserved. In particular \(Z_{\{a\}}=1-x_a>0\) at every prefix,
+which gives~\eqref{eq:product}.
+\end{proof}
+
+For an indicator \(Y_a\) of conditional probability at most \(q_a\),
+take \(m_a=\lambda^{Y_a}/(1+(\lambda-1)q_a)\), with \(\lambda>1\).
+The support condition includes every coordinate changed by a denominator.
+Future offers may depend on all earlier choices.
+
+\section{Regular completion and peeling by pairs}\label{sec:pair}
+
+We peel one linear forest from a graph with degree bound \(r\), keeping
+a set of deferred edges to color at the end. The task in each round is
+to leave degree at most \(r-2\). At an endpoint the forest may remove
+too few edges, and an incident repair can add to the deferred degree at
+its other end. It is these two local costs that the selection rule must
+control simultaneously.
+
+\begin{lemma}[Regular completion]\label{lem:completion}
+Every graph \(H\) of maximum degree at most \(r\ge1\) is an induced
+copy in an \(r\)-regular graph \(K\) with a projection onto \(H\).
+The projection fixes the distinguished copy and sends each edge to a
+vertex or an edge of \(H\). If \(H\) is already \(r\)-regular, one may
+take \(K=H\). For \(r=0\) take \(K=H\).
+\end{lemma}
+\begin{proof}
+Take copies of \(H\) indexed by \((+,j),(-,j)\) for \(j\in\mathbb Z/r\mathbb Z\).
+Write \(d_b=\deg_H(b)\). Join \((b,+,j)\) to \((b,-,j+i)\) for
+\(0\le i<r-d_b\). Each copy of \(b\) acquires exactly its deficit
+in distinct neighbors across the two signs. This gives a simple
+\(r\)-regular graph. Projection forgets the index, and
+\(\widehat b=(b,+,0)\) specifies the distinguished copy.
+Any positive modulus at least the largest deficit works in the same way.
+\end{proof}
+
+Let \(G\) denote the original graph of degree bound \(d\), and \(H\)
+the current spanning subgraph. In a round at level \(r\ge3\), hold
+\(H\) fixed and run the two passes in its regular completion \(K\).
+A minimum forest and its rotations can be taken component by component.
+Keep a single selection graph on the \emph{original} vertices throughout
+the construction. If all offers have radius at most \(R\), join distinct
+vertices at distance at most \(2R+2\) in \(G\), obtaining \(D\).
+The projection of Lemma~\ref{lem:completion} does not increase distance.
+An offer and all original neighbors of its distinguished vertices project
+into a ball of radius \(R+1\), hence form a clique in \(D\). Counting
+walks that may stay at a vertex gives
+\begin{equation}\label{eq:fixed-power}
+     |N_D[a]|\le M=(d+1)^{2R+2}.
+\end{equation}
+In particular \(R=2\) gives the same graph \(D=G^{\le6}\) in every
+round, even as edges are deleted from \(H\).
+
+Call \(b\) \emph{eligible} in the round if \(d_b\ge r-1\). For each
+offer \(S\), put
+\[
+ p_b(S)=\frac{\ind_{\{\widehat b\in S\}}}{|S|},\qquad
+ p_b^*(S)=p_b(S)\ind_{\{d_b\ge r-1\}}.
+\]
+Let \(\widetilde\eta(r)\) denote any valid bound on the pathwise
+exposure per extension vertex for the passes actually used.
+It can be \(\eb(r)\le98/r\) for unfiltered arbitrary targets,
+or \(\eta(r)\) in~\eqref{eq:eta} for filtered oriented targets.
+
+\paragraph{The pair rule.}
+Given the uniform reference choice from \(S\), if the choice is an
+eligible \(\widehat b\), also choose a uniform unordered pair of distinct
+edges incident to \(b\) in \(H\). Otherwise select no pair. Let \(Y_a\)
+indicate incidence of the pair with \(a\), counting the center once.
+Conditional on \(S\), the probability at \(a\) is
+\begin{equation}\label{eq:pair-q}
+ p_a^*(S)+\sum_{\substack{b\in N_H(a)\\ d_b\ge r-1}}\frac{2p_b(S)}{d_b}
+ \ \le\ p_a(S)+\frac{2}{r-1}\sum_{b\in N_H(a)}p_b(S).
+\end{equation}
+Indeed, a specified incident edge belongs to a uniform pair with
+probability \(2/d_b\). Either side of~\eqref{eq:pair-q} may serve as
+a budget \(q_a(S)\) in Lemma~\ref{lem:selector}. The companion
+program uses the exact normalization \(2/d_b\) at eligible centers
+with unfiltered offers. The uniform normalization \(2/(r-1)\)
+gives, in any play of a round,
+\begin{equation}\label{eq:pair-exposure}
+       \sum_S q_a(S)\le \left(1+\frac{2r}{r-1}\right)
+                             \widetilde\eta(r)\le4\widetilde\eta(r).
+\end{equation}
+The supports of the entire normalized updates lie in the cliques
+described before~\eqref{eq:fixed-power}.
+
+Let \(P\) consist of the distinguished edges of the final forest \(F\),
+identified with edges of \(H\). Let \(Q\) be the union of the selected
+pairs. Output \(P\) as one linear forest, remove \(P\cup Q\) from \(H\)
+and defer \(Q\setminus P\). If \(\widehat b\) is internal in \(F\), it
+supplies at least \(2-(r-d_b)\) distinguished forest edges. An eligible
+endpoint is selected at least once, so a pair removes at least two
+distinct edges there, even if two labels occupy that vertex. Each
+remaining vertex already had degree at most \(r-2\). Thus the next
+graph has maximum degree at most \(r-2\). Taking unions handles all
+overlaps within \(Q\) and between \(Q\) and \(P\).
+
+\begin{lemma}[Coloring the residual]\label{lem:basic-color}
+A graph of maximum degree at most \(s\) decomposes into \(s\) linear
+forests, allowing empty classes.
+\end{lemma}
+\begin{proof}
+We use the bipartite matching decomposition of K\"onig~\cite{Konig1916}.
+For a bipartite graph of maximum degree at most \(s\), balance the part
+sizes by adjoining isolated vertices, then match degree deficits on the
+two sides arbitrarily. The resulting \(s\)-regular bipartite multigraph
+may have parallel edges. For \(s>0\), counting incident edges shows
+that each left set has at least as many neighbors as vertices. A maximum
+matching must saturate the left side. Otherwise search from an unmatched
+left vertex on alternating paths. In the absence of an augmenting path,
+every right neighbor of the reached left set is matched back into that
+set away from the starting vertex, a contradiction. Removing a perfect
+matching and iterating partitions the edges into \(s\) matchings.
+
+Now order the vertices of the original graph, direct each edge forward
+and split vertices into tail and head copies. Color the resulting
+bipartite edges with the \(s\) matchings. Each color downstairs has
+both indegree and outdegree at most one. An undirected cycle of that
+color would be directed, which the vertex ordering precludes.
+\end{proof}
+
+\begin{proposition}[Pair-charging bound]\label{prop:pair}
+For the pair rule with a common offer radius \(R\) and any valid
+exposure budget \(\widetilde\eta(r)\),
+\begin{equation}\label{eq:pair-bound}
+ \la(G)\le \floor{d/2}+2+2\log_2\!\bigl(4(d+1)^{2R+2}\bigr)
+       +8\log_2(\mathrm e)\!\sum_{r=d,d-2,\ldots\ge3}\widetilde\eta(r).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use \(\lambda=2\). By~\eqref{eq:product} a vertex is charged fewer
+than \(\log_2(4M)+\log_2(\mathrm e)\sum_S q_a(S)\) times over all
+rounds, using \(\ln(1+q)\le q\). Each charge accounts for at most
+two incident deferred edges. The last graph has degree at most two,
+and there are at most \(\floor{d/2}\) peeled forests. Color the union
+of the last graph and the deferred edges by Lemma~\ref{lem:basic-color}
+and use~\eqref{eq:pair-exposure}.
+\end{proof}
+
+Already \(\widetilde\eta(r)=98/r\) gives \(d/2+O(\log(d+1))\) by
+the harmonic sum. Only the vertex cover and quarter-degree alternative
+were needed for this application of the pair rule.
+Section~\ref{sec:repairs} uses the filtered budget \(\eta(r)\) together
+with postponed repairs to obtain Theorem~\ref{thm:main}.
+
+\section{Postponing the repairs}\label{sec:repairs}
+
+Choosing two edges when an endpoint is exposed pays for the possibility
+that its distinguished copy ends up isolated. Often one edge suffices,
+and sometimes the forest already makes every required deletion.
+Once \(P\) is known, the number of missing incidences can be read off
+exactly. We reserve the cost of a possible neighbor selection at the
+time of the endpoint offer so that the choice of the edge can wait.
+
+Fix \(\lambda>1\), write \(u=\lambda-1\), and use the filtered two
+passes with \(D=G^{\le6}\). Each time an eligible distinguished center
+\(\widehat b\) is selected, record one repair opportunity at \(b\).
+At the end of the passes the number of additional edges needed at
+each \(b\) is
+\begin{equation}\label{eq:need}
+                 h_b=\max\{0,d_b-\deg_P(b)-(r-2)\}\le e_F(\widehat b).
+\end{equation}
+Indeed \(\deg_P(b)\ge\deg_F(\widehat b)-(r-d_b)\). Ineligible centers
+have \(h_b=0\), and every final occurrence at an eligible \(\widehat b\)
+has furnished one opportunity.
+
+\paragraph{Multipliers at an endpoint offer.}
+For the uniform reference choice from \(S\), give a selected eligible
+center \(b\) numerator \(\lambda\), each of its \(H\)-neighbors
+numerator \(c=1+u/(r-1)\), and all other vertices numerator one.
+Every numerator is one for an ineligible or nondistinguished choice.
+At each \(a\) divide by the conditional mean \(1+u q_a(S)\), where
+\begin{equation}\label{eq:credit-q}
+             q_a(S)=p_a^*(S)+\frac1{r-1}\sum_{b\in N_H(a)}p_b^*(S).
+\end{equation}
+The center and neighbor alternatives are disjoint at any given \(a\).
+Thus the multiplier has conditional mean one. The supports including
+all denominators lie in a clique of the fixed \(D\).
+
+\paragraph{Multipliers at a repair opportunity.}
+After the last offer, use exactly \(h_b\) opportunities at each \(b\).
+For each used opportunity take as reference distribution a uniform edge
+at \(b\) outside \(P\) and outside those already assigned \emph{at \(b\)}.
+When \(h_b>0\) there are initially \(r-2+h_b\) such edges, and at
+least \(r-1\) remain before the last required choice. In particular a
+center requiring two edges can choose both successively from lists of
+sizes \(r\) and \(r-1\). Other centers may choose the same edge. At
+every opportunity at \(b\), including an unused one, multiply the
+coordinate of each neighbor \(a\in N_H(b)\) by
+\[
+                 \lambda^{\ind_{\{a\text{ chosen at this opportunity}\}}}/c.
+\]
+All other coordinates get one. If the current edge list has size \(t\),
+an available neighbor has conditional mean \((1+u/t)/c\le1\). An
+unavailable neighbor, or any neighbor at an unused opportunity, gets
+\(1/c\). The neighborhood is a clique in \(D\). Lemma~\ref{lem:selector}
+therefore applies to both kinds of steps, including the intermediate
+stages of a round.
+
+Let \(A_a\) count eligible center selections at \(a\) and actual
+selections of \(a\) as a repair neighbor in all completed rounds.
+Each opportunity divides out one factor \(c\) previously paid to
+every neighbor of its center. Even an unused opportunity cancels that
+factor. At each completed-round boundary we have the exact identity
+\[
+ \prod_{\rm steps}m_a
+    =\frac{\lambda^{A_a}}{\prod_{S}(1+u q_a(S))}.
+\]
+Here and below the product or sum over endpoint offers counts each
+occurrence of an offer \(S\). The union of the deferred edges has degree
+at most \(A_a\) at \(a\). An edge chosen at \(a\) consumed an opportunity
+there, and an edge chosen toward \(a\) incurred a neighbor selection.
+Duplicate assignments only increase the count available. Removing
+\(P\) and the union of assigned edges achieves degree at most \(r-2\)
+by~\eqref{eq:need}. From~\eqref{eq:product} it follows that
+\begin{equation}\label{eq:load}
+                 A_a<\frac{\ln(4M)+u\sum_S q_a(S)}{\ln\lambda}.
+\end{equation}
+
+Write \(f(d)=\sup\{\la(H):\Delta(H)\le d\}\), over finite simple
+graphs. The next estimate balances the number of forests already
+peeled against the degree of the graph still to color.
+
+\begin{proposition}[Stopping at degree \(s\)]\label{prop:rec}
+For \(d\ge s\ge5\) integers of the same parity and \(\lambda>1\), put
+\begin{equation}\label{eq:B}
+ B=\frac{\ln4+(6+10(\lambda-1))\ln(d+1)-10(\lambda-1)\ln(s-4)}
+          {\ln\lambda}.
+\end{equation}
+Then
+\begin{equation}\label{eq:rec}
+                   f(d)\le (d-s)/2+f(s+\floor B).
+\end{equation}
+\end{proposition}
+\begin{proof}
+In any round, summing~\eqref{eq:credit-q} over the offers costs at most
+\((1+r/(r-1))\eta(r)\) at each original vertex. For \(r>4\),
+equation~\eqref{eq:eta-simple} bounds this by
+\[
+ \left(2+\frac1{r-1}\right)\frac{10}{r-3}\le\frac{20}{r-4},
+\]
+since \(2(r-1)(r-3)-(2r-1)(r-4)=r+2\).
+For \(r=s+2,s+4,\ldots,d\) the integral of \(1/x\) on
+\([r-6,r-4]\) is at least \(2/(r-4)\). These intervals tile
+\([s-4,d-4]\), so \(\sum_S q_a(S)\le10\ln((d-4)/(s-4))\),
+also when \(s=d\). In~\eqref{eq:load} put \(M=(d+1)^6\) and bound
+\(d-4\) in the numerator of the logarithm by \(d+1\).
+The integer deferred degree is at most \(\floor B\), while the
+remaining graph has degree at most \(s\). Their union can be colored
+with \(f(s+\floor B)\) forests, in addition to the \((d-s)/2\) peeled
+forests. All choices involve finite searches. No efficiency estimate
+for finding a minimum forest is needed.
+\end{proof}
+
+\section{Coloring the residual and the explicit constants}\label{sec:constants}
+
+A residual graph colored one degree at a time is too expensive for
+the constants in~\eqref{eq:main}. Two cycle factors can share one
+forest containing their cut edges. This gives the following elementary
+bound, which is particularly convenient at the stopping degree.
+
+\begin{lemma}[Grouping cycle factors]\label{lem:group}
+For every integer \(d\ge0\), \(f(d)\le3d/4+5/4\).
+\end{lemma}
+\begin{proof}
+For \(d>0\) complete to degree \(2b\), \(b=\ceil{d/2}\), by
+Lemma~\ref{lem:completion}. Orient each component along an Euler
+circuit, obtained by successively splicing closed trails of unused
+edges. The indegrees and outdegrees are all \(b\). Its bipartite
+tail and head copies therefore decompose into \(b\) perfect matchings
+by the argument of Lemma~\ref{lem:basic-color}. Each gives a directed
+cycle factor in the completion. Its cycles have length at least three,
+since the graph is simple and each edge received one orientation.
+
+Group two factors at a time. Cut one edge in each cycle of the first
+factor, obtaining a matching of cuts. Process each cycle of the second
+factor in turn. Its vertices still have cut-degree at most one. Thus
+two of its distinct vertices in the same cut component must be the
+ends of a cut path. These pairs form a matching and cannot exhaust
+the edges of the current cycle. Cut an edge joining different
+components. The union of cuts stays a linear forest. The opened
+factors and the union of cuts give three forests. One unpaired factor
+needs at most two. Restriction to the original graph gives at most
+\[
+                    3\floor{b/2}+2(b\bmod 2)\le 3d/4+5/4
+\]
+forests, as is seen in the four residue classes of \(d\bmod 4\).
+For \(d=0\) the empty partition suffices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Put \(\lambda=9/4\) in~\eqref{eq:B}. The integer-power comparisons
+\[
+    (9/4)^7>4^4,\qquad (9/4)^{791}>2^{925},\qquad
+    2^{75}>(9/4)^{64}
+\]
+and \(\log_2(s-4)\ge0\) give
+\begin{equation}\label{eq:numericB}
+        B\le \frac74+\frac{791}{50}L-\frac{32}3\log_2(s-4).
+\end{equation}
+First take \(d\ge37\) and \(s=36+(d\bmod 2)\). Since \(s-4\ge32\),
+Lemma~\ref{lem:group} and~\eqref{eq:rec} imply
+\begin{align}
+ f(d)&\le d/2+s/4+3B/4+5/4 \notag\\
+     &\le d/2+(2373/200)L-451/16 \notag\\
+     &\le d/2+12L-28.                                             \label{eq:intermediate}
+\end{align}
+This also gives the first branch of~\eqref{eq:main} for \(d\ge37\).
+For \(1\le d\le36\), Lemma~\ref{lem:group} gives
+\(f(d)-\floor{d/2}\le d/4+7/4<12\le12L\).
+
+To obtain the second branch we stop earlier and apply the bound just
+proved to the residual. For \(L\ge8\) let \(s\) be the least integer
+of the parity of \(d\) with \(s\ge16L+4\). Then \(s<16L+6<d\).
+The second inequality holds at \(L=8\) and \(2^L-1-16L-6\) increases
+thereafter. Put \(d'=s+\floor B\). We have \(B>0\) and \(d'\ge37\).
+Since \(\log_2(s-4)\ge4+\log_2 L\), equation~\eqref{eq:numericB}
+gives \(d'+1\le32L\). Indeed \(16+791/50<32\) and
+\(7+7/4-4(32/3)<0\). By~\eqref{eq:intermediate},
+\begin{align}
+ f(d)-\floor{d/2}
+ &\le \tfrac12+B/2+12\log_2(d'+1)-28 \notag\\
+ &\le \tfrac{791}{100}L+\tfrac{20}{3}\log_2 L+\tfrac{289}{24}.   \label{eq:tangent}
+\end{align}
+The tangent to \((20/3)\log_2 L\) at \(L=110\) has slope less
+than \(9/100\). Indeed \(69/100<\ln2<7/10\), by the first two terms
+and the geometric tail in \(\ln2=2\sum_{j\ge0}3^{-(2j+1)}/(2j+1)\).
+As \(110^5<2^{34}\), concavity gives, for \(L>0\),
+\[
+ \tfrac{20}{3}\log_2 L-\tfrac{9}{100}L+\tfrac{289}{24}
+ \le \tfrac{20}{3}\bigl(\log_2 110-1/\ln2\bigr)+\tfrac{289}{24}
+ < \tfrac{20}{3}\bigl(\tfrac{34}{5}-\tfrac{10}{7}\bigr)+\tfrac{289}{24}<48 .
+\]
+Together with~\eqref{eq:tangent} this gives \(8L+48\) for \(L\ge8\).
+For \(L<8\), \(12L\le8L+48\).
+
+Finally retain the exact coefficients in~\eqref{eq:B} with
+\(s=16L+O(1)\) of the required parity. The residual degree is \(O(L)\),
+so its additive error in~\eqref{eq:intermediate} is \(O(\log L)\).
+The contribution \(s/2\) cancels the early stopping term in~\eqref{eq:rec}.
+The coefficient on \(L\) is at most
+\[
+              \frac{6+10(\lambda-1)}{2\log_2\lambda}.
+\]
+At \(9/4\) this is \(37/(4\log_2(9/4))=7.9064897\ldots\).
+The strict bound \(7.907\) follows from \((9/4)^{7907}>2^{9250}\).
+\end{proof}
+
+For this last expression the unique minimizing \(\lambda>1\) solves
+\(10(\lambda\ln\lambda-\lambda+1)=6\), by differentiation. The left
+side increases from zero to infinity. Base two gives coefficient eight
+with the same exposure estimates.
+
+\section{Path covers, forbidden endpoints and weights}\label{sec:consequences}
+
+We return to a single rotation class. A large internal degree at a
+reachable endpoint need not remove its neighbors from the free set
+when that endpoint is fixed. To use such degrees for expansion, we
+charge each edge when it first loses an end, then count all its possible
+pivot incidences in one final representative of the original class.
+
+\begin{theorem}[Free-end expansion]\label{thm:expansion}
+Let \(K\) be \(r\)-regular, \(F\) a minimum spanning linear forest,
+and \(X\) a fixed submultiset of its endpoints. Then
+\begin{equation}\label{eq:expansion}
+             |C(F,X)|\ge \frac{r+2}{4}\,\card{\End(F)\setminus X}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write \(m=|C|\), \(k=|\End(F)\setminus X|\) and \(\gamma=(r+2)/4\).
+Induct on \(k\). The case \(k=0\) is immediate, and for \(r=0\) each
+vertex holds at most two occurrences. Suppose \(r\ge1\) and \(m<\gamma k\).
+If a boundary offer in the original class has size greater than \(r/2\),
+one freeze removes at least \(\floor{r/2}+1\ge\gamma\) vertices by
+Lemma~\ref{lem:deletion}. The induction hypothesis on \(k-1\) then
+gives \(m\ge\gamma k\). We may assume all these offers have size at
+most \(r/2\).
+
+Starting at \(C_1=C\), at step \(i\) fix an occurrence at a vertex
+\(x_i\) of maximum degree \(t_i\) in \(K[C_i]\), obtaining the nested
+free set \(C_{i+1}\). Put \(D_i=C_i\setminus C_{i+1}\), so
+\(C_{k+1}=\varnothing\). If a prefix of \(j\ge1\) steps removes at
+least \(\gamma j\) vertices, induction on \(k-j\) proves the claim.
+Otherwise \(\sum_{i\le j}|D_i|\le\gamma j\) for each \(j\).
+The \(t_i\) decrease weakly. With \(t_{k+1}=0\), counting an edge
+at the first removal of an end and summing by parts gives
+\[
+ e_K(C)\le\sum_{i=1}^k |D_i|t_i
+   =\sum_{j=1}^k(t_j-t_{j+1})\sum_{i\le j}|D_i|
+   \le \gamma\sum_{i=1}^k t_i ,
+\]
+where \(e_K(C)=|E(K[C])|\).
+
+Count a hit at \(w\) for each \(i\) with \(w\in N_K(x_i)\cap C_i\).
+There are at most two hits per vertex by Lemma~\ref{lem:deletion}.
+In the last representative \(F_*\), all newly fixed occurrences are
+still free \emph{relative to the original \(X\)}. A hit yields a forest
+neighbor of \(w\) in the original \(C\), by rotating the occurrence
+at \(x_i\) through \(w\). Two hits give two forest neighbors there.
+If either source lies on another path, both forest directions are
+legal. If both distinct sources lie on the path of \(w\), they are
+its two ends and give its two directions. Repeated occurrences at one
+source isolate it on another path. Since every hit vertex belongs to
+the original \(C\), its hits are bounded by its degree in \(F_*[C]\).
+It follows that \(\sum_i t_i\le2h\).
+
+By~\eqref{eq:cut}, \(h\le m-k/2<rk/4\). On the other hand, the
+assumption on the original boundary offers and~\eqref{eq:large-e} give
+\[
+             rh+rk/2\le2e_K(C)\le4\gamma h=(r+2)h.
+\]
+This forces \(h\ge rk/4\), a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:paths}
+An \(r\)-regular graph on \(n\) vertices admits a vertex-disjoint
+spanning path cover with at most \(\floor{2n/(r+2)}\) paths.
+\end{corollary}
+\begin{proof}
+With \(X=\varnothing\) a forest with \(p\) paths has \(k=2p\) endpoint
+occurrences, and \(|C|\le n\). Apply Theorem~\ref{thm:expansion}.
+\end{proof}
+
+The greedy chain and summation by parts come from
+\cite[Lemma~2.3]{ChristophEtAl2025}, which gives coefficient \((r+1)/4\).
+The estimate in the last representative and the endpoint term in the cut
+account for the extra \(1/4\). Disjoint copies of \(K_{r+1}\) have
+\(|C|=(r+1)k/2\) for \(X=\varnothing\). The conjectured
+\(n/(r+1)\) path bound for general regular graphs remains open.
+
+\subsection{Prescribing internal vertices}
+
+A forbidden set \(U\) is to contain no endpoints of the forest.
+One can test the open neighborhoods of \emph{all} vertices or the
+closed two-balls centered \emph{in \(U\)}. The first argument uses
+the matching theorem within a one-occurrence rotation class. The
+second requires a single rotation.
+
+\begin{theorem}[Open-neighborhood condition]\label{thm:forbidden-open}
+Let \(K\) be a finite simple \(r\)-regular graph with \(r\ge1\) and
+\(U\subseteq V(K)\). If \(a=\max_v|N_K(v)\cap U|\) satisfies \(2a<r\),
+there is a minimum spanning linear forest of \(K\) in which every
+vertex of \(U\) is internal.
+\end{theorem}
+\begin{proof}
+Among the minimum forests choose one minimizing the number of endpoint
+occurrences in \(U\). If there is such an occurrence, freeze all the
+others. Its nonempty reachable set \(C\) lies in \(U\), by the
+minimizing choice. Write \(m=|C|\). Each boundary vertex has at
+most \(a\) graph neighbors in \(C\) and accounts for at least one
+forest cut edge. Thus \(rm\le2e+a(2m-2h-\delta)\).
+Moreover \(e\le(a+1)h\) by~\eqref{eq:edge-match} and \(2e\le am\).
+Combining these estimates gives
+\[
+ rm\le 2am-a\delta+\frac{2e}{a+1}
+     \le \left(2a+\frac{a}{a+1}\right)m-a\delta < (2a+1)m .
+\]
+Integrality implies \(r\le2a\), a contradiction.
+\end{proof}
+
+This strengthens the sufficient condition \(a\le r/3\) of
+\cite{WuPeng2026}. For even \(r\), the case \(2a=r\) remains
+unresolved by the open-neighborhood estimate.
+
+\begin{theorem}[Sharp radius-two condition]\label{thm:ball}
+Let \(K\) be a finite simple \(r\)-regular graph with \(r\ge1\).
+If \(\card{B_K(x,2)\cap U}\le r-1\) for every \(x\in U\), some
+minimum spanning linear forest has all of \(U\) internal. The integer
+\(r-1\) is best possible for this condition.
+\end{theorem}
+\begin{proof}
+Minimize the number of forbidden occurrences as above. If one is at
+\(x\), hold all others fixed. Lemma~\ref{lem:orient} gives \(r\)
+distinct legal targets in \(B_K(x,2)\), at least one outside \(U\),
+contradicting minimality. For sharpness take \(K_{r+1}\) and forbid
+all but one vertex. Each forbidden ball contains \(r\) forbidden
+vertices, while a spanning Hamilton path needs two distinct ends.
+\end{proof}
+
+The same one-step proof applies to an irregular graph with the
+vertex-specific hypothesis \(|B_K(x,2)\cap U|\le\deg_K(x)-1\)
+for every \(x\in U\).
+
+\subsection{Weights and spanning tours}
+
+\begin{corollary}[Weighted endpoints]\label{cor:weights}
+Let \(K\) be \(r\)-regular with \(r\ge3\) and let \(c_v\ge0\) be
+vertex weights. For any minimum forest \(F\) and fixed submultiset
+\(X\), there is an \(F'\in\cF(F,X)\) such that
+\[
+                \sum_v c_v(e_{F'}(v)-X(v))\le\eta(r)\sum_v c_v.
+\]
+\end{corollary}
+\begin{proof}
+Use the uniform reference choices in the filtered two passes starting
+with \(X\). Each unfixed occurrence in the final forest is selected
+once. Its expected contribution at \(v\), summed over the offers,
+is the expectation of \(\sum_S\ind_{\{v\in S\}}/|S|\).
+Proposition~\ref{prop:exposure} bounds that sum along every play.
+Multiplying by \(c_v\) and summing proves the inequality for some
+outcome.
+\end{proof}
+
+Assigning weight one to each class in~\eqref{eq:main} gives the same
+upper bound for fractional linear arboricity. If \(E(G)\ne\varnothing\)
+and the edges have nonnegative weights, one class carries at least
+the fraction \(1/(\floor{d/2}+\min\{12L,8L+48\})\) of the total
+edge weight, by averaging.
+
+There is a distinction between covering vertices by paths and closing
+those paths into a short tour. Suppose a connected graph on \(n\)
+vertices has a vertex-disjoint spanning path cover with \(p\) paths,
+each of which can be closed by one edge. A two-vertex path may return
+along its edge, and a singleton may stay put. Close the paths and double
+the edges of a tree connecting the contracted pieces. The resulting
+connected even spanning multigraph has an Euler tour of length at most
+\(n+2(p-1)\).
+
+To see the role of the closing assumption, form a chain of cubic blocks.
+Each interior block is \(K_4\) with one edge deleted, its two ends
+serving as bridge ports. Each end block is \(K_4\) with one edge
+subdivided, the subdivision vertex being its single port. Each interior
+block has a spanning path between its two ports, and each end block
+has a spanning path starting at its port. The chain thus admits a
+Hamilton path, with any prescribed positive number \(b\) of bridges.
+A spanning closed walk traverses each bridge a positive even number
+of times. Every excursion into an outside branch returns to the same port,
+so the traversals inside a block span and connect it. After
+removing the bridge traversals, all internal degrees are even and
+positive, so each block contributes at least its order in traversals.
+The length is therefore at least \(n+2b\), although \(p=1\).
+In particular a bound of the form \(n+O(p)\) cannot follow from the
+path count alone.
+
+\section{A logarithmic obstruction for selection loads}\label{sec:obstruction}
+
+In the clique \(K_{r+1}\), every minimum forest selects two end
+occurrences. The average expected multiplicity per vertex is
+\(2/(r+1)\), already of order \(1/r\) in a single round. A different
+example shows what happens over many rounds if only offer size and
+locality are available.
+
+\begin{proposition}\label{prop:obstruction}
+For every \(d\ge3\) there is a sequence of offers on a clique of \(d+1\)
+indices, with diameter one and per-index exposure at most \(1/r\) at
+each level \(r=d,d-2,\ldots\ge3\), for which every selection has
+maximum load at least \(\tfrac12\ln d-O(1)\).
+\end{proposition}
+\begin{proof}
+Put \(N=d+1\). At level \(r\), partition as much of the index set as
+possible into disjoint blocks of size \(r\) and offer each block once.
+Each index receives exposure zero or \(1/r\). Even with all future
+offers known, the average load is
+\[
+ \frac1N\sum_r\floor{N/r}\ge\sum_r\frac1r-\frac{\#\{r\}}{N}
+                          =\tfrac12\ln d-O(1),
+\]
+by integral comparison on one parity. Some index has at least this load.
+\end{proof}
+
+For the exponential normalization itself,
+\(\ln(1+q(\lambda-1))\ge q\ln\lambda\) for \(0\le q\le1\), by
+concavity. Changing the tilt cannot eliminate the forced selections
+in Proposition~\ref{prop:obstruction}. This obstruction concerns what
+the abstract offers force one to select. Actual repair requirements,
+and the possibility of returning a deferred edge to an earlier forest,
+depend on additional graph structure. A lower bound for the additive
+error in linear arboricity does not follow.
+
+\section*{Finite verification}
+
+The companion program enumerates legal exchanges from the forest edges
+and endpoint multiplicities. Its small census comprises 29
+positive-degree regular graph inputs, all labeled graphs of this type
+through order five and one per isomorphism class at order six. It
+enumerates all their minimum forests and every proper fixed submultiset.
+Together with the structured and seeded examples it exhausts 1,755
+rotation classes, checking 70,409 forest/class representatives.
+It checks the vertex cover, the cut, the pivot alternative and the
+expansion estimate, and computes the matching number on \(C\) by an
+exact vertex-subset recurrence. In tested classes without a boundary
+offer larger than \(r/2\), the least observed \(\Delta(K[C])/r\) was
+one. This ratio is finite evidence only.
+
+Of 5,288 forbidden subsets scanned, 817 satisfy at least one of
+Theorems~\ref{thm:forbidden-open} and~\ref{thm:ball}. In total 881
+trigger a search for a witnessing forest, including 64 additional sets
+satisfying a separate predicate with \(r=2,\ a=1\).
+A 34-vertex cubic example tests multiplicities separately. Join a
+central vertex to three attachment vertices, each leading to two
+private copies of \(K_4\) with one edge subdivided, attached at the
+subdivision vertex. Deleting the three attachment vertices leaves
+seven components, so any path cover has at least four paths.
+Joining the two lobe paths at each attachment vertex attains four
+with the center isolated. The program exercises 30 successive
+double-occurrence move cases, mixed neighboring freezes and arrival
+at a fixed occurrence on this graph. This example also permits
+\(k=1\) and \(\delta\ge2\) in~\eqref{eq:cut}.
+
+There are 26 end-to-end decompositions. Thirteen use unfiltered pairs
+with exact neighboring probability \(2/d_b\), and thirteen use filtered
+offers with postponed repair credit. They total 20 peeling rounds
+and 103 exact rational Shearer updates, 40 for pairs and 63 for postponed
+repairs, including one unused-opportunity cancellation. Double-selected
+centers and noninitial filtered witness edges are covered analytically
+in Sections~\ref{sec:offers} and~\ref{sec:repairs} and exercised
+separately on the isolate example. Neither occurs in the end-to-end
+credit runs. The decompositions include 25 selected second-pass
+identities. Each resulting edge partition is checked for coverage,
+acyclicity and degree at most two in each color. Grouped cycle-factor
+coloring is tested on 29 nonempty graphs.
+
+The selector checks the conditional means, support cliques and
+maximizing choice at each update, and recomputes the full polynomial
+by deletion. For inputs of order at most eight it also evaluates every
+induced polynomial after each update. Integer powers and rational
+inequalities certify the numerical comparisons in the proof of
+Theorem~\ref{thm:main}. A separate floating-point sweep covers degrees
+\(1\) through \(2{,}048\). The results for arbitrary graph order and
+degree follow from the proofs above.
+
+\section*{Author contributions and use of AI}
+
+Peiwei Wu and Qian Peng conceived the research program, posed the problem,
+directed the proof strategy, and take responsibility for the content of the
+paper. An AI assistant (Antigravity) contributed to proof exploration,
+verification scripting, and manuscript drafting.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

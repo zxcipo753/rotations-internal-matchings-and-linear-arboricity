@@ -1,0 +1,24 @@
+{
+  "title": "Rotations, internal matchings, and linear arboricity",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-11",
+  "version": "1.0.0",
+  "doi": "10.5281/zenodo.25087270",
+  "creators": [
+    {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669"},
+    {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485"}
+  ],
+  "description": "Every finite simple graph of maximum degree d ≥ 1 admits an edge partition into at most floor(d/2) + min{12L, 8L + 48} linear forests, where L = log₂(d + 1). The bound is independent of graph order. For d ≥ 37 there is also the bound d/2 + 12L − 28, and the asymptotic coefficient on L is less than 7.907. In a rotation class of minimum spanning linear forests with fixed endpoint occurrences, every matching in the graph induced by the reachable free positions has at most as many edges as the forest has inside that set. This supplies internal pivots for a two-pass selection of endpoints. An r-regular graph has free-end expansion factor (r + 2)/4 and a spanning path cover with at most floor(2n/(r + 2)) paths. Local conditions on forbidden endpoints, weighted minimum forests, cubic examples separating path counts from tour lengths, and a logarithmic obstruction for selection loads are also established.",
+  "keywords": ["linear arboricity", "linear forests", "graph decomposition", "path rotations", "matchings", "path covers"],
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/rotations-internal-matchings-and-linear-arboricity",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}
