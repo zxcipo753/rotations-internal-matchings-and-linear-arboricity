@@ -160,8 +160,8 @@ selection load that can be inferred from the offer hypotheses alone.
 \section{Rotation classes and internal matchings}\label{sec:rot}
 
 All ambient graphs, in particular \(G\) and \(K\), are finite and simple.
-The sole multigraph used in the paper is an auxiliary regular bipartite
-multigraph in the matching-coloring argument of Section~\ref{sec:pair}.
+We allow parallel edges only in the auxiliary regular bipartite
+multigraph used for matching-coloring in Section~\ref{sec:pair}.
 Write \(N_K(v)\) for the open neighborhood and \(B_K(v,j)\) for the
 closed ball of radius \(j\). A \emph{minimum forest} in \(K\) is a
 spanning linear forest with as few path components as possible, counting
@@ -1104,10 +1104,10 @@ There is a distinction between covering vertices by paths and closing
 those paths into a short tour. Suppose a connected graph on \(n\)
 vertices has a vertex-disjoint spanning path cover with \(p\) paths,
 each of which can be closed by one edge. A two-vertex path may return
-along its edge, and a singleton may stay put. Close the paths and double
-the edges of a tree connecting the contracted pieces. The resulting
-connected even spanning multigraph has an Euler tour of length at most
-\(n+2(p-1)\).
+along its edge, and a singleton may stay put. Close the paths and take
+a tree connecting the contracted pieces. Splice the closed walks along
+this tree, traversing each connecting edge once in each direction.
+The resulting spanning tour has length at most \(n+2(p-1)\).
 
 To see the role of the closing assumption, form a chain of cubic blocks.
 Each interior block is \(K_4\) with one edge deleted, its two ends

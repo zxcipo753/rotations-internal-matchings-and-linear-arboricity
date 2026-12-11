@@ -480,9 +480,10 @@ class Selector:
 
 
 def extension(h, r, full):
-    layers = r if full else max(1, r - min(h.degree, default=r))
-    if not full and all(d == r for d in h.degree):
+    check(r >= 0 and all(d <= r for d in h.degree), "invalid completion degree")
+    if r == 0 or (not full and all(d == r for d in h.degree)):
         return h, tuple(range(h.n))
+    layers = r if full else max(1, r - min(h.degree, default=r))
     n = h.n
     edges = {(k * n + a, k * n + b) for k in range(2 * layers) for a, b in h.edges}
     for a, deg in enumerate(h.degree):
@@ -1056,6 +1057,10 @@ def main():
     audit_all(multi, starts)
     radius_six()
     isolated_checks()
+    edgeless = Graph(3, [])
+    for full in (False, True):
+        completion, special = extension(edgeless, 0, full)
+        check(completion is edgeless and special == (0, 1, 2), "degree-zero completion")
     for r in (3, 4, 5):
         h = Graph(r + 2, cl_edges(range(r + 1)) - {(0, 1)})
         for full in (False, True):
